@@ -4,6 +4,8 @@ Unitree R1 EDU insansı robotu için Türkçe kurulum rehberi ve kısa Python de
 
 **Ürün sayfaları:** [Unitree R1](https://www.robotlar.org/tr/insansi-robotlar/unitree-r1) · [Tüm Unitree robotları](https://www.robotlar.org/tr/unitree) · [İnsansı robotlar](https://www.robotlar.org/tr/insansi-robotlar)
 
+**Hızlı yanıt mı arıyorsunuz?** [Sıkça sorulan sorular](#sıkça-sorulan-sorular)
+
 > **Güvenlik:** Bu kodlar gerçek bir robotu hareket ettirir. Çevreyi boşaltın, kumandayı elinizde tutun ve önce [Güvenlik](#güvenlik) bölümünü okuyun.
 
 ## 1. Gereksinimler
@@ -185,6 +187,80 @@ Ek donanım, modülün üstündeki iki raya bağlanır.
 | Ray kesiti | 13,00 x 10,00 |
 | Kanal genişliği | 7,20 |
 | Kanal ağzı | 4,50 |
+
+## Sıkça sorulan sorular
+
+### Robotu Türkçe konuşturmak istiyorum
+
+`GEMINI_API_KEY` değişkenini tanımlayın ve söyletmek istediğiniz cümleyi yazın:
+
+```bash
+python tts.py gemini "Merhaba, hoş geldiniz"
+```
+
+ElevenLabs sesi için `gemini` yerine `elevenlabs` yazın. Sesi önce robotsuz dinlemek için sona dosya adı ekleyin: `python tts.py gemini "Merhaba" deneme.wav`
+
+### Robotla karşılıklı Türkçe sohbet etmek istiyorum
+
+```bash
+python talk.py
+```
+
+Robot mikrofonundan sizi dinler, Gemini ile yanıt üretir ve hoparlöründen konuşur. Konuşmak için robotun sözünü bitirmesini bekleyin; o konuşurken mikrofon susturulur.
+
+### Robota kendi karakterimi ya da firma bilgilerimi vermek istiyorum
+
+`talk.py` içindeki `system_instruction` metnini değiştirin. Örnek: "Sen fuar standımızın karşılama robotusun. Her zaman Türkçe, kısa ve nazik konuş."
+
+### Robotun sesini değiştirmek istiyorum
+
+Gemini için `tts.py` ve `talk.py` içindeki `Kore` adını başka bir Gemini sesiyle değiştirin. ElevenLabs için `ELEVENLABS_VOICE_ID` değişkenine seçtiğiniz sesin kimliğini yazın.
+
+### Robot el sallasın ya da el sıkışsın istiyorum
+
+```bash
+python arm.py wave
+python arm.py shake_hand
+```
+
+Kendi hareketinizi Unitree uygulamasında öğretip adıyla oynatabilirsiniz: `python arm.py custom:my_action`
+
+### Robotu yürütmek istiyorum
+
+Robot ayakta ve yürüme modundayken (811):
+
+```bash
+python walk.py forward 2
+```
+
+2 saniye ileri yürür ve durur. Önce [Güvenlik](#güvenlik) bölümünü okuyun.
+
+### Robotu dans ettirmek istiyorum
+
+```bash
+python dance.py dance2
+```
+
+İlk denemeyi robot askıdayken yapın. Dans başladıktan sonra yarıda güvenle kesilemez.
+
+### Robotun gördüğünü kendi programımda kullanmak istiyorum
+
+`camera.py` içindeki `get_frame` fonksiyonu OpenCV karesi verir; yüz ya da nesne tanıma kodunuzu buna bağlayın. Hızlı bakmak için: `python camera.py live`
+
+### Kod robota bağlanmıyor, ne yapmalıyım?
+
+1. `ping 192.168.123.161` yanıt veriyor mu?
+2. `R1_KART`, 192.168.123.x adresini taşıyan ağ kartının adı mı?
+3. Robot hata ayıklama modundaysa normal moda döndü mü?
+4. Mikrofon ve sohbet için `R1_YEREL_IP` sizin bilgisayarınızın adresi mi?
+
+### Kodları Mac ya da Windows'ta çalıştırabilir miyim?
+
+Robot demoları için Ubuntu kullanın; SDK, Mac ve Windows'ta desteklenmez. `tts.py` ile sesi dosyaya yazmak robot ve SDK gerektirmez.
+
+### R1 satın almak ya da canlı görmek istiyorum
+
+[Teklif formunu](https://www.robotlar.org/tr/teklif-formu) doldurun ya da [demo](https://www.robotlar.org/tr/demo) isteyin. Ürün bilgisi: [Unitree R1](https://www.robotlar.org/tr/insansi-robotlar/unitree-r1).
 
 ## Belgeler
 
