@@ -194,6 +194,10 @@ Ek donanım, modülün üstündeki iki raya bağlanır.
 - Teknik servis: [robotlar.org/tr/hizmetlerimiz/teknik-servis](https://www.robotlar.org/tr/hizmetlerimiz/teknik-servis)
 - İletişim: [robotlar.org/tr/iletisim](https://www.robotlar.org/tr/iletisim)
 
+## Lisans
+
+Kod ve rehber [MIT lisansı](LICENSE) ile paylaşılır.
+
 ---
 
 ## English summary
