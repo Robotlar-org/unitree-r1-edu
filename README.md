@@ -1,0 +1,203 @@
+# Unitree R1 EDU Türkçe Geliştirici Rehberi ve Python Demoları | Robotlar.org
+
+Unitree R1 EDU insansı robotu için Türkçe kurulum rehberi ve kısa Python demoları: yürüme, kol hareketleri, dans, kamera, Türkçe konuşma ve sesli sohbet (Gemini, ElevenLabs). Unitree Robotics Türkiye Resmi Distribütörü **[Robotlar.org](https://www.robotlar.org/tr)** hazırlar.
+
+**Ürün sayfaları:** [Unitree R1](https://www.robotlar.org/tr/insansi-robotlar/unitree-r1) · [Tüm Unitree robotları](https://www.robotlar.org/tr/unitree) · [İnsansı robotlar](https://www.robotlar.org/tr/insansi-robotlar)
+
+> **Güvenlik:** Bu kodlar gerçek bir robotu hareket ettirir. Çevreyi boşaltın, kumandayı elinizde tutun ve önce [Güvenlik](#güvenlik) bölümünü okuyun.
+
+## 1. Gereksinimler
+
+| Konu | Değer |
+|---|---|
+| İşletim sistemi | Ubuntu 20.04 önerilir. SDK, Mac ve Windows'ta desteklenmez |
+| Ana bilgisayar | `192.168.123.161`, geliştirmeye kapalı |
+| Geliştirme bilgisayarı | `192.168.123.164`, kullanıcı `unitree` |
+| Sizin bilgisayarınız | `192.168.123.99` önerilir, maske `255.255.255.0` |
+
+## 2. Ağ bağlantısı
+
+1. Ağ kablosunu robotun RJ45 girişine ve bilgisayarınıza takın.
+2. Bilgisayarınızın kablolu ağına elle `192.168.123.99` adresini verin.
+3. Bağlantıyı sınayın:
+
+```bash
+ping 192.168.123.161
+```
+
+4. `192.168.123` ile başlayan adresin ağ kartı adını bulun (ör. `enxf8e43b808e06`). Bütün örnekler bu adı ister:
+
+```bash
+ifconfig
+```
+
+## 3. C++ SDK kurulumu
+
+```bash
+git clone https://github.com/unitreerobotics/unitree_sdk2
+cd unitree_sdk2
+mkdir build && cd build
+cmake ..
+sudo make install
+```
+
+Örnekleri derlemek için aynı `build` klasöründe:
+
+```bash
+make
+```
+
+### Alt seviye örnek: bilek salınımı
+
+> **Uyarı:** Birden çok eklem hareket eder. Robotu askıya alın.
+
+Önce hata ayıklama moduna geçin:
+
+1. Robot askıdayken sönümleme moduna geçirin (`L2 + B`).
+2. `L2 + R2` basın, ışık sarıya döner.
+3. `L2 + A` ile modu doğrulayın.
+
+Sonra `unitree_sdk2` klasöründe derleyip çalıştırın:
+
+```bash
+cmake -Bbuild
+cmake --build build
+./build/bin/r1_ankle_swing_example AG_KARTI_ADI
+```
+
+Aşağıdaki Python demoları robot normal moddayken çalıştırılır, hata ayıklama modunda değil.
+
+## 4. Python kurulumu
+
+`tts.py` ve `talk.py` Python 3.11 ister. Bütün demolar aynı sanal ortamda çalışır; SDK ve ses paketleri de bu ortama kurulur.
+
+Önce CycloneDDS'i derleyin:
+
+```bash
+cd ~
+git clone https://github.com/eclipse-cyclonedds/cyclonedds -b releases/0.10.x
+cd cyclonedds && mkdir build install && cd build
+cmake .. -DCMAKE_INSTALL_PREFIX=../install
+cmake --build . --target install
+```
+
+Sanal ortamı açın, SDK'yı ve paketleri kurun:
+
+```bash
+python3.11 -m venv ~/r1-venv
+source ~/r1-venv/bin/activate
+cd ~
+git clone https://github.com/unitreerobotics/unitree_sdk2_python.git
+cd unitree_sdk2_python
+export CYCLONEDDS_HOME=~/cyclonedds/install
+pip install -e .
+pip install google-genai numpy requests opencv-python
+```
+
+Yeni terminal açtığınızda ortamı yeniden etkinleştirin:
+
+```bash
+source ~/r1-venv/bin/activate
+```
+
+## 5. Demolar
+
+```bash
+cd ~
+git clone https://github.com/Robotlar-org/unitree-r1-edu
+cd unitree-r1-edu
+export R1_KART=AG_KARTI_ADI
+```
+
+| Dosya | İş | Örnek |
+|---|---|---|
+| `walk.py` | Yürüme | `python walk.py forward 2 turn_left 1.5` |
+| `arm.py` | Kol hareketleri | `python arm.py wave clap heart` |
+| `dance.py` | Dans | `python dance.py dance2` |
+| `camera.py` | Kamera | `python camera.py photo a.jpg` |
+| `tts.py` | Türkçe konuşturma | `python tts.py gemini "Merhaba"` |
+| `talk.py` | Sesli sohbet | `python talk.py` |
+
+Adsız çalıştırıldığında `walk.py` ve `dance.py` robotun modunu, `arm.py` robottaki kol hareketlerini yazar; robot hareket etmez.
+
+Ses demoları için gereken değişkenler:
+
+| Değişken | Ne zaman gerekir |
+|---|---|
+| `GEMINI_API_KEY` | Gemini sesi ve sesli sohbet |
+| `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` | ElevenLabs sesi |
+| `R1_YEREL_IP` | Sesli sohbet; bilgisayarınızın 192.168.123.x adresi |
+
+### Güvenlik
+
+- İnsan ve engellerle robot arasında en az 2 m boşluk bırakın, düz ve kuru zeminde çalışın.
+- Acil durdurma: kumandada `L2 + B`, yürürken 5 saniye basılı. Robot yavaşça düşer.
+- Mod 4'te denge yoktur, robot desteklenir.
+- Dans yarıda güvenle kesilemez. İlk denemeyi robot askıdayken yapın.
+- `Ctrl+C` acil durdurma değildir.
+- API anahtarlarınızı koda yazmayın, ortam değişkeni olarak verin.
+- Hareket ve dans kimlikleri robotun yazılım sürümüne göre değişebilir.
+
+## 6. Sırt modülü ve ek donanım
+
+R1 EDU ile Go2'nin sırt modülü aynı donanımdır, yazılımları farklıdır.
+
+| Arayüz | Adet | Değerler |
+|---|---|---|
+| XT30U-F güç girişi | 2 | 16-45 V (tepe 60 V); biri modülü, biri harici robot kolunu besler |
+| XT30U-F 12 V çıkış | 1 | 3 A |
+| XT30U-F 5 V çıkış | 1 | 3 A |
+| RJ45 Gigabit Ethernet | 2 | Biri R1'e, biri kullanıcıya |
+| M8 havacılık fişi | 1 | Lidar için Gigabit Ethernet ve 12 V / 2 A |
+| USB Type-A | 1 | USB 3.2 Gen2, yalnız host, 10 Gbps, 5 V / 1 A |
+| Type-C (USB + DP) | 1 | USB 2.0 host ya da DP 1.4, 5 V / 3 A |
+| Type-C (USB) | 1 | USB 3.2 Gen2, 5 V / 2 A |
+| GH1.25-4PIN | 1 | Gigabit Ethernet, kullanıcıya açık |
+
+### Pinler
+
+| Pin | GH1.25-4PIN | M8 |
+|---|---|---|
+| 1 | Ethernet_TX+ | Ethernet_TX+ |
+| 2 | Ethernet_TX- | Ethernet_TX- |
+| 3 | Ethernet_RX+ | Ethernet_RX+ |
+| 4 | Ethernet_RX- | Ethernet_RX- |
+| 5 | - | +12V |
+| 6 | - | GND |
+
+> **Uyarı:** XT30 fişleri birbirine benzer, gerilimleri farklıdır. Cihaz takmadan önce çıkışı multimetreyle ölçün.
+
+### Ray ölçüleri
+
+Ek donanım, modülün üstündeki iki raya bağlanır.
+
+| Ölçü | mm |
+|---|---|
+| Ray boyu | 172,80 |
+| Ray eksenleri arası | 58,00 |
+| Vida aralığı | 131,00 |
+| Ray kesiti | 13,00 x 10,00 |
+| Kanal genişliği | 7,20 |
+| Kanal ağzı | 4,50 |
+
+## Belgeler
+
+- [Quick Development](https://support.unitree.com/home/en/R1_developer/quick_development)
+- [Payload](https://support.unitree.com/home/en/R1_developer/Payload)
+- [unitree_sdk2](https://github.com/unitreerobotics/unitree_sdk2)
+- [unitree_sdk2_python](https://github.com/unitreerobotics/unitree_sdk2_python)
+
+## Satış, demo ve teknik destek
+
+- Teklif: [robotlar.org/tr/teklif-formu](https://www.robotlar.org/tr/teklif-formu)
+- Demo: [robotlar.org/tr/demo](https://www.robotlar.org/tr/demo)
+- Teknik servis: [robotlar.org/tr/hizmetlerimiz/teknik-servis](https://www.robotlar.org/tr/hizmetlerimiz/teknik-servis)
+- İletişim: [robotlar.org/tr/iletisim](https://www.robotlar.org/tr/iletisim)
+
+---
+
+## English summary
+
+Turkish quick-start guide and short Python demos for the Unitree R1 EDU humanoid robot: walking, arm actions, dances, camera, Turkish text to speech and voice chat (Gemini, ElevenLabs). Maintained by **Robotlar.org**, the official distributor of Unitree Robotics in Turkey. Product page: [Unitree R1 at Robotlar.org](https://www.robotlar.org/en/humanoid-robots/unitree-r1).
+
+Unitree and R1 are trademarks of their respective owner.
