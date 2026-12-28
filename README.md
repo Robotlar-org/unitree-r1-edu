@@ -1,6 +1,6 @@
 # Unitree R1 EDU Türkçe Geliştirici Rehberi ve Python Demoları | Robotlar.org
 
-Unitree R1 EDU insansı robotu için Türkçe kurulum rehberi ve kısa Python demoları: yürüme, kol hareketleri, dans, kamera, mikrofon, ışık, batarya ve eklem durumu, kumanda, Türkçe konuşma ve sesli sohbet (Gemini, ElevenLabs). Unitree Robotics Türkiye Resmi Distribütörü **[Robotlar.org](https://www.robotlar.org/tr)** hazırlar.
+Unitree R1 EDU insansı robotu için Türkçe kurulum rehberi ve kısa Python demoları: yürüme, kol hareketleri, dans, kamera, mikrofon, ışık, batarya, eklem ve IMU durumu, kumanda, Türkçe konuşma ve sesli sohbet (Gemini, ElevenLabs). Unitree Robotics Türkiye Resmi Distribütörü **[Robotlar.org](https://www.robotlar.org/tr)** hazırlar.
 
 **Ürün sayfaları:** [Unitree R1](https://www.robotlar.org/tr/insansi-robotlar/unitree-r1) · [Tüm Unitree robotları](https://www.robotlar.org/tr/unitree) · [İnsansı robotlar](https://www.robotlar.org/tr/insansi-robotlar)
 
@@ -121,6 +121,7 @@ export R1_KART=AG_KARTI_ADI
 | `led.py` | Işık | `python led.py green` |
 | `battery.py` | Batarya durumu ve alarmlar | `python battery.py` |
 | `joints.py` | Eklem açısı, hız, tork, sıcaklık | `python joints.py` |
+| `imu.py` | Eğim, yön, dönüş hızı, ivme | `python imu.py watch` |
 | `remote.py` | Kumanda tuşlarını ve çubuklarını okuma | `python remote.py` |
 | `tts.py` | Türkçe konuşturma | `python tts.py gemini "Merhaba"` |
 | `talk.py` | Sesli sohbet | `python talk.py` |
@@ -286,6 +287,6 @@ Kod ve rehber [MIT lisansı](LICENSE) ile paylaşılır.
 
 ## English summary
 
-Turkish quick-start guide and short Python demos for the Unitree R1 EDU humanoid robot: walking, arm actions, dances, camera, microphone, LED light, battery and joint status, remote controller, Turkish text to speech and voice chat (Gemini, ElevenLabs). Maintained by **Robotlar.org**, the official distributor of Unitree Robotics in Turkey. Product page: [Unitree R1 at Robotlar.org](https://www.robotlar.org/en/humanoid-robots/unitree-r1).
+Turkish quick-start guide and short Python demos for the Unitree R1 EDU humanoid robot: walking, arm actions, dances, camera, microphone, LED light, battery, joint and IMU status, remote controller, Turkish text to speech and voice chat (Gemini, ElevenLabs). Maintained by **Robotlar.org**, the official distributor of Unitree Robotics in Turkey. Product page: [Unitree R1 at Robotlar.org](https://www.robotlar.org/en/humanoid-robots/unitree-r1).
 
 Unitree and R1 are trademarks of their respective owner.
