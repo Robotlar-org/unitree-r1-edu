@@ -1,6 +1,6 @@
 # Unitree R1 EDU Türkçe Geliştirici Rehberi ve Python Demoları | Robotlar.org
 
-Unitree R1 EDU insansı robotu için Türkçe kurulum rehberi ve kısa Python demoları: yürüme, kol hareketleri, dans, kamera, mikrofon, ışık, batarya, eklem ve IMU durumu, lidar, haritalama, kumanda, Türkçe konuşma ve sesli sohbet (Gemini, ElevenLabs). Unitree Robotics Türkiye Resmi Distribütörü **[Robotlar.org](https://www.robotlar.org/tr)** hazırlar.
+Unitree R1 EDU insansı robotu için Türkçe kurulum rehberi ve kısa Python demoları: yürüme, kol hareketleri, dans, kamera, mikrofon, ışık, batarya, eklem ve IMU durumu, lidar, haritalama, navigasyon, kumanda, Türkçe konuşma ve sesli sohbet (Gemini, ElevenLabs). Unitree Robotics Türkiye Resmi Distribütörü **[Robotlar.org](https://www.robotlar.org/tr)** hazırlar.
 
 **Ürün sayfaları:** [Unitree R1](https://www.robotlar.org/tr/insansi-robotlar/unitree-r1) · [Tüm Unitree robotları](https://www.robotlar.org/tr/unitree) · [İnsansı robotlar](https://www.robotlar.org/tr/insansi-robotlar)
 
@@ -124,13 +124,14 @@ export R1_KART=AG_KARTI_ADI
 | `imu.py` | Eğim, yön, dönüş hızı, ivme | `python imu.py watch` |
 | `lidar.py` | Lidar nokta bulutu (Mid360 takılı robot) | `python lidar.py info` |
 | `mapping.py` | Harita çıkarma, kaydetme, yükleme (Mid360 takılı robot) | `python mapping.py start` |
+| `nav.py` | Haritada hedefe yürüme, duraklatma, devam (Mid360 takılı robot) | `python nav.py goto 1 0` |
 | `remote.py` | Kumanda tuşlarını ve çubuklarını okuma | `python remote.py` |
 | `tts.py` | Türkçe konuşturma | `python tts.py gemini "Merhaba"` |
 | `talk.py` | Sesli sohbet | `python talk.py` |
 
 Adsız çalıştırıldığında `walk.py` ve `dance.py` robotun modunu, `arm.py` robottaki kol hareketlerini yazar; robot hareket etmez.
 
-`lidar.py` ve `mapping.py` için robotun geliştirme bilgisayarında SLAM paketi kurulu olur ve iki program ayrı terminallerde açık kalır:
+`lidar.py`, `mapping.py` ve `nav.py` için robotun geliştirme bilgisayarında SLAM paketi kurulu olur ve iki program ayrı terminallerde açık kalır:
 
 ```bash
 cd /unitree/module/unitree_slam/bin
@@ -156,6 +157,13 @@ Harita çıkarmak için:
 
 Alan X ve Y ekseninde 45 m'den küçük, düz ve durağan bir iç mekan olmalıdır.
 
+Robotu haritada bir noktaya göndermek için:
+
+1. Haritayı `python mapping.py load 1` ile yükleyin, robot ayakta ve yürüme modunda (811) olsun.
+2. `python nav.py where` ile robotun yerini görün.
+3. `python nav.py goto 1 0` ile x=1, y=0 noktasına gönderin (metre). İlk denemeyi boş alanda 1 m ile yapın.
+4. `python nav.py pause` duraklatır, `python nav.py resume` aynı hedefe devam ettirir.
+
 Ses demoları için gereken değişkenler:
 
 | Değişken | Ne zaman gerekir |
@@ -172,6 +180,7 @@ Ses demoları için gereken değişkenler:
 - Dans yarıda güvenle kesilemez. İlk denemeyi robot askıdayken yapın.
 - Yürüme ve danstan önce `battery.py` ile bataryayı kontrol edin.
 - `Ctrl+C` acil durdurma değildir.
+- `nav.py` robotu düz çizgide yürütür, engelin etrafından dolaşmaz; 50 cm'den alçak engeli görmeyebilir. Yolu boş tutun, kumanda elinizde olsun.
 - `lidar.py` engel görünce robotu durdurmaz. Lidar çalışırken fişini takıp çıkarmayın.
 - `remote.py` çalışırken de kumanda tuşları robotu hareket ettirir.
 - Kırmızı yanıp sönen ışık arıza, sarı yanıp sönen ışık düşük batarya uyarısıdır; `led.py` ile bu ikisini taklit etmeyin.
@@ -316,6 +325,6 @@ Kod ve rehber [MIT lisansı](LICENSE) ile paylaşılır.
 
 ## English summary
 
-Turkish quick-start guide and short Python demos for the Unitree R1 EDU humanoid robot: walking, arm actions, dances, camera, microphone, LED light, battery, joint and IMU status, lidar, mapping, remote controller, Turkish text to speech and voice chat (Gemini, ElevenLabs). Maintained by **Robotlar.org**, the official distributor of Unitree Robotics in Turkey. Product page: [Unitree R1 at Robotlar.org](https://www.robotlar.org/en/humanoid-robots/unitree-r1).
+Turkish quick-start guide and short Python demos for the Unitree R1 EDU humanoid robot: walking, arm actions, dances, camera, microphone, LED light, battery, joint and IMU status, lidar, mapping, navigation, remote controller, Turkish text to speech and voice chat (Gemini, ElevenLabs). Maintained by **Robotlar.org**, the official distributor of Unitree Robotics in Turkey. Product page: [Unitree R1 at Robotlar.org](https://www.robotlar.org/en/humanoid-robots/unitree-r1).
 
 Unitree and R1 are trademarks of their respective owner.
