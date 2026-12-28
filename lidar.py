@@ -14,13 +14,15 @@ def init():
     from unitree_sdk2py.core.channel import ChannelFactoryInitialize
     ChannelFactoryInitialize(0, os.environ["R1_KART"])
 
-def call_slam(api, data):
+def call_slam(api, data, timeout=10.0):
     from unitree_sdk2py.rpc.client import Client
     c = Client("slam_operate", False)
     c._SetApiVerson("1.0.0.1")            # SDK'daki yazım böyle
     c._RegistApi(api, 0)
-    c.SetTimeout(10.0)
+    c.SetTimeout(timeout)
     code, reply = c._Call(api, json.dumps({"data": data}))
+    if code == 3104:
+        raise RuntimeError("Yanıt gecikti (3104), işlem yine de yapılmış olabilir.")
     if code != 0:
         raise RuntimeError(f"SLAM servisi yanıt vermedi, kod {code}. unitree_slam çalışıyor mu?")
     reply = json.loads(reply) if reply else {}
